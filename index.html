@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Type To Survive</title>
+		<meta name="description" content="Type incoming words to destroy them and stay alive!" />
+
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<div id="app" class="app-root">
+			<header class="site-header" role="banner">
+								<div class="header-inner header-flex">
+									<div class="header-main">
+										<h1 id="site-title" class="game-title">Type To Survive</h1>
+										<p class="lead">Type incoming words to destroy them and stay alive!</p>
+									</div>
+								</div>
+			</header>
+
+			<main id="main" class="main" role="main">
+				<section id="start-screen" class="screen start-screen active" aria-labelledby="site-title" role="dialog" aria-hidden="false">
+					<div class="start-hero simple">
+						<div class="type-block">
+
+									<div class="howto">
+										<br>
+										<strong>How to play:</strong>
+												<ol>
+													<li>Type the letters of a word as it approaches the runner.</li>
+													<li>Correctly type the full word to destroy it before it reaches you.</li>
+													<li>Words speed up as you progress — stay quick!</li>
+												</ol>
+											</div>
+
+									<div class="home-challenge">Can you make it past all 10 levels?</div>
+
+										<div class="cta">
+											<button id="start-button" class="btn primary large">Start Typing!</button>
+												<div class="start-best" aria-hidden="false">
+													<div class="label">Best</div>
+													<div class="value"><strong id="best-score">0</strong></div>
+												</div>
+										</div>
+
+						</div>
+					</div>
+				</section>
+
+				<!-- GAME SCREEN -->
+				<section id="game-screen" class="screen game-screen" aria-hidden="true">
+					  <div class="hud">
+						<div class="hud-left">
+							<div class="score-label">Score</div>
+							<div id="score" class="score">0</div>
+						</div>
+						<div class="hud-center" id="lives" aria-live="polite" aria-atomic="true">
+						</div>
+												<div class="hud-right"></div>
+											</div>
+
+					  <div id="arena" class="arena" role="application" aria-label="Game arena">
+						<div id="runner" class="runner spikes" aria-hidden="true" title="Spikes"></div>
+
+						<div id="word-layer" class="word-layer" aria-hidden="true"></div>
+					</div>
+
+					<div id="game-over-overlay" class="game-over-overlay" aria-hidden="true">
+						<div class="backdrop"></div>
+						<div class="message" id="game-over-msg">
+							<div class="title">Game Over</div>
+							<div class="sub" id="game-over-sub">Try again</div>
+						</div>
+					</div>
+
+					  <div id="level-overlay" class="level-overlay" aria-hidden="true"></div>
+
+					<div id="announce" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+					  <div id="typing-hud" class="typing-hud" aria-live="polite" aria-atomic="true"></div>
+
+					<label for="typing-input" class="visually-hidden">Typing input</label>
+					<input id="typing-input" class="typing-input" type="text" autocomplete="off" spellcheck="false" aria-label="Type to attack words" />
+				</section>
+
+				<!-- GAME OVER SCREEN -->
+				<section id="gameover-screen" class="screen gameover-screen" aria-labelledby="gameover-title" role="dialog" aria-hidden="true">
+					<div class="panel gameover-panel-rows">
+						<div class="gameover-row gameover-scores-row">
+							<div class="gameover-final">Final: <strong id="final-score">0</strong></div>
+							<div class="gameover-best">Best: <strong id="final-best">0</strong></div>
+						</div>
+						<div class="gameover-row gameover-prompt-row">
+							<div id="gameover-prompt" class="gameover-prompt">Press Enter to try again!</div>
+						</div>
+						<div class="gameover-row gameover-btn-row">
+							<button id="back-to-start" class="btn" aria-label="Back to home">Back to Home</button>
+						</div>
+					</div>
+				</section>
+
+			</main>
+
+				<footer class="site-footer" role="contentinfo">
+					<div class="footer-inner">Made by Justin Mason for SI 539</div>
+				</footer>
+
+			<noscript class="no-js">This game requires JavaScript. Please enable JavaScript to play.</noscript>
+		</div>
+
+		<script src="game.js" defer></script>
+	</body>
+</html>
+
